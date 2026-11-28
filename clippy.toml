@@ -1,0 +1,5 @@
+# Copyright © Corsica project authors. All rights reserved.
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+msrv = "1.70"
+avoid-breaking-exported-api = false

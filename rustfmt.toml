@@ -1,0 +1,7 @@
+# Copyright © Corsica project authors. All rights reserved.
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+edition = "2024"
+max_width = 120
+comment_width = 100
+use_small_heuristics = "Max"

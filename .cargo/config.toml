@@ -1,0 +1,32 @@
+# Copyright © Corsica project authors. All rights reserved.
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+[net]
+git-fetch-with-cli = true
+
+[target.x86_64-unknown-linux-gnu]
+rustflags = ["-C", "target-cpu=x86-64-v3"] # Haswell
+
+[target.x86_64-unknown-linux-musl]
+rustflags = ["-C", "target-cpu=x86-64-v3"] # Haswell
+
+[target.x86_64-apple-darwin]
+rustflags = ["-C", "target-cpu=x86-64-v3"] # Haswell
+
+[target.aarch64-unknown-linux-gnu]
+rustflags = ["-C", "target-cpu=neoverse-n1"] # Ampere Altra, AWS Graviton2, etc
+
+[target.aarch64-unknown-linux-musl]
+rustflags = ["-C", "target-cpu=neoverse-n1"] # Ampere Altra, AWS Graviton2, etc
+
+[target.aarch64-apple-darwin]
+rustflags = ["-C", "target-cpu=apple-m1"] # Apple Silicon
+
+[target."cfg(all())"]
+rustflags = [
+    "-Wmissing_docs",
+    "-Wclippy::default_trait_access",
+    "-Wclippy::if_same_then_else",
+    "-Wclippy::multiple_crate_versions",
+    "-Wclippy::use_self",
+]

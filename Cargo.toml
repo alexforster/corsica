@@ -1,0 +1,36 @@
+# Copyright © Corsica project authors. All rights reserved.
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+[package]
+name = "corsica"
+version = "0.9.0"
+description = "Corsica"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+authors = [
+    "Alex Forster <alex@alexforster.com>"
+]
+
+[workspace]
+members = ["demo"]
+
+[dependencies]
+accesskit = { version = "~0.25" } # MIT OR Apache-2.0
+accesskit_winit = { version = "~0.34" } # Apache-2.0
+muda = { version = "~0.22", default-features = false } # MIT OR Apache-2.0
+winit = { version = "~0.30" } # Apache-2.0
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "~0.62" } # MIT OR Apache-2.0
+skia-safe = { version = "~0.158", features = ["all-windows"] } # MIT
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = { version = "~0.6" } # MIT
+objc2-app-kit = { version = "~0.3" } # Zlib OR Apache-2.0 OR MIT
+objc2-core-foundation = { version = "~0.3" } # Zlib OR Apache-2.0 OR MIT
+objc2-metal = { version = "~0.3" } # Zlib OR Apache-2.0 OR MIT
+objc2-quartz-core = { version = "~0.3" } # Zlib OR Apache-2.0 OR MIT
+skia-safe = { version = "~0.158", features = ["all-macos"] } # MIT
+
+[target.'cfg(target_os = "linux")'.dependencies]
+skia-safe = { version = "~0.158", features = ["all-linux"] } # MIT

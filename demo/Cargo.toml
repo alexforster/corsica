@@ -1,0 +1,16 @@
+# Copyright © Corsica project authors. All rights reserved.
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+[package]
+name = "corsica-demo"
+version = "0.9.0"
+description = "Corsica demo program showing library usage examples"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+authors = [
+    "Alex Forster <alex@alexforster.com>"
+]
+publish = false
+
+[dependencies]
+corsica = { path = ".." }
