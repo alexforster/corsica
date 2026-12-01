@@ -11,4 +11,5 @@ mod theme;
 
 pub use dispatcher::Dispatcher;
 pub use form::*;
+pub use pal::*;
 pub use theme::*;

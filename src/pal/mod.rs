@@ -12,3 +12,6 @@ mod macos;
 /// Private implementation of Windows platform abstractions. Work in progress. Do not remove.
 #[cfg(target_os = "windows")]
 mod windows;
+
+#[cfg(target_os = "macos")]
+pub use macos::*;
