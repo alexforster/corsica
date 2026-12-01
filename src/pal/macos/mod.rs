@@ -3,6 +3,11 @@
 
 //! The macOS window host.
 
+mod accessibility;
 mod appearance;
+mod controls;
+mod drawing;
+mod interaction;
+mod native;
 mod native_chrome;
 mod target;
