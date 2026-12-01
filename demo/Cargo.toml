@@ -13,4 +13,4 @@ authors = [
 publish = false
 
 [dependencies]
-corsica = { path = ".." }
+corsica = { path = ".." } # MIT OR Apache-2.0

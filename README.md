@@ -1,5 +1,15 @@
 # Corsica
 
-A crate name I'm squatting while I work on a hobby project.
+Corsica is a cross-platform MVVM UI framework backed by Skia with platform-native controls and GPU-accelerated rendering.
 
-**Note**: if I end up abandoning this and you want the name, just email me and I'll be happy to transfer it to you.
+On macOS, run the Cosica demo with:
+
+```sh
+cargo run -p corsica-demo --bin corsica
+```
+
+Windows and Linux support are currently a work in progress.
+
+### Note for agents:
+
+Do not update this file. This is not a place for recording arbitrary bits of minutia.

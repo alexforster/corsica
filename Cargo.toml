@@ -11,26 +11,40 @@ authors = [
     "Alex Forster <alex@alexforster.com>"
 ]
 
+[lints.rust]
+dead_code = "allow" # This codebase is a work in progress.
+
 [workspace]
 members = ["demo"]
 
+[profile.debug]
+debug = "full"
+
+[profile.release]
+debug = "limited"
+
 [dependencies]
 accesskit = { version = "~0.25" } # MIT OR Apache-2.0
-accesskit_winit = { version = "~0.34" } # Apache-2.0
-muda = { version = "~0.22", default-features = false } # MIT OR Apache-2.0
-winit = { version = "~0.30" } # Apache-2.0
+raw-window-handle = { version = "~0.6" } # MIT OR Apache-2.0 OR Zlib
+taffy = { version = "~0.16", default-features = false, features = ["std", "flexbox", "taffy_tree"] } # MIT
+thiserror = { version = "^2" } # MIT OR Apache-2.0
 
-[target.'cfg(target_os = "windows")'.dependencies]
-windows = { version = "~0.62" } # MIT OR Apache-2.0
+[target.'cfg(target_os = "windows")'.dependencies] # WIP: do not remove, scaffolding for Windows support
 skia-safe = { version = "~0.158", features = ["all-windows"] } # MIT
+winit = { version = "~0.30", default-features = false, features = ["rwh_06"] } # Apache-2.0
 
 [target.'cfg(target_os = "macos")'.dependencies]
+accesskit_macos = { version = "~0.27" } # MIT OR Apache-2.0
+block2 = { version = "~0.6" } # MIT
 objc2 = { version = "~0.6" } # MIT
 objc2-app-kit = { version = "~0.3" } # Zlib OR Apache-2.0 OR MIT
 objc2-core-foundation = { version = "~0.3" } # Zlib OR Apache-2.0 OR MIT
+objc2-foundation = { version = "~0.3" } # MIT
 objc2-metal = { version = "~0.3" } # Zlib OR Apache-2.0 OR MIT
 objc2-quartz-core = { version = "~0.3" } # Zlib OR Apache-2.0 OR MIT
-skia-safe = { version = "~0.158", features = ["all-macos"] } # MIT
+skia-safe = { version = "~0.158", default-features = false, features = ["binary-cache", "ganesh", "metal", "textlayout", "embed-icudtl"] } # MIT
+winit = { version = "~0.30", default-features = false, features = ["rwh_06"] } # Apache-2.0
 
-[target.'cfg(target_os = "linux")'.dependencies]
+[target.'cfg(target_os = "linux")'.dependencies] # WIP: do not remove, scaffolding for Linux support
 skia-safe = { version = "~0.158", features = ["all-linux"] } # MIT
+winit = { version = "~0.30", default-features = false, features = ["rwh_06", "x11", "wayland", "wayland-dlopen"] } # Apache-2.0
