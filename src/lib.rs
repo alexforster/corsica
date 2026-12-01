@@ -4,7 +4,11 @@
 //! Declarative rows, columns and bound controls. The native window launcher is macOS-only.
 
 mod contrast;
+mod dispatcher;
+mod form;
 mod pal;
 mod theme;
 
+pub use dispatcher::Dispatcher;
+pub use form::*;
 pub use theme::*;
